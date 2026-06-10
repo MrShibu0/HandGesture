@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-Gravity Gesture Console</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- MediaPipe Hands & Camera Utils -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Cannon.js for Physics -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+<body>
+    <div id="ui-layer">
+        <header>
+            <h1>O-G PROTOCOL <span class="status active">ONLINE</span></h1>
+            <p>Futuristic Anti-Gravity Engine</p>
+            <div class="nav-bar">
+                <button id="nav-bottle" class="cyber-button active-nav">3D BOTTLE</button>
+                <button id="nav-board" class="cyber-button secondary">TEXT BOARD</button>
+                <button id="nav-network" class="cyber-button secondary">UNIVERSE ZOOM</button>
+                <button id="nav-gallery" class="cyber-button secondary">IMAGE GALLERY</button>
+                <button id="theme-toggle" class="cyber-button secondary">WHITE MODE</button>
+            </div>
+        </header>
+        
+        <div class="hud" id="bottle-ui">
+            <div class="panel telemetry">
+                <h3>TELEMETRY</h3>
+                <div class="stat">
+                    <span>Gravity:</span>
+                    <span id="gravity-val">-9.81 m/s²</span>
+                </div>
+                <div class="stat">
+                    <span>Gesture:</span>
+                    <span id="gesture-val" class="highlight">DETECTING...</span>
+                </div>
+                <div class="stat">
+                    <span>Objects:</span>
+                    <span id="object-count">0</span>
+                </div>
+            </div>
+            
+            <div class="panel controls">
+                <h3>SYSTEM OVERRIDE</h3>
+                <div class="control-group">
+                    <label for="gravity-slider">Gravity Core (G)</label>
+                    <input type="range" id="gravity-slider" min="-20" max="20" step="0.1" value="-9.81">
+                </div>
+                <button id="toggle-gravity" class="cyber-button">TOGGLE ANTI-GRAVITY</button>
+                <button id="reset-scene" class="cyber-button secondary">RESET SCENE</button>
+            </div>
+        </div>
+
+        <div class="hud-board hidden" id="board-ui">
+            <button id="eraser-btn" class="cyber-button">🧽 ERASER</button>
+            <p style="margin-top: 10px; color: #00f0ff;">Draw using POINTING gesture.</p>
+        </div>
+
+        <div class="webcam-container">
+            <video id="input_video" autoplay playsinline></video>
+            <canvas id="gesture_canvas" class="output_canvas"></canvas>
+            <div class="cam-overlay">SENSORS ONLINE</div>
+        </div>
+    </div>
+
+    <!-- 3D Canvas Container -->
+    <div id="canvas-container"></div>
+    <!-- Network Container -->
+    <div id="network-container" style="display: none; position: absolute; top:0; left:0; width:100vw; height:100vh; z-index:1;"></div>
+
+    <!-- Gallery Container -->
+    <div id="gallery-container" style="display: none; position: absolute; top:0; left:0; width:100vw; height:100vh; z-index:5;">
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper" id="swiper-wrapper">
+                <!-- Slides injected here -->
+            </div>
+            <!-- Custom controls -->
+            <div class="gallery-controls panel">
+                <div id="gallery-index" class="highlight" style="font-size: 1.5rem; text-align: center; white-space: nowrap;">1 / 20</div>
+                <div class="zoom-buttons" style="display: flex; gap: 10px;">
+                    <button id="zoom-in" class="cyber-button" style="margin: 0;">➕ ZOOM IN</button>
+                    <button id="zoom-out" class="cyber-button" style="margin: 0;">➖ ZOOM OUT</button>
+                    <button id="zoom-reset" class="cyber-button secondary" style="margin: 0;">RESET</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Virtual Hand Cursor -->
+    <div id="virtual-cursor"></div>
+
+    <!-- Application Logic -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/physics.js"></script>
+    <script src="js/graphics.js"></script>
+    <script src="js/networkApp.js"></script>
+    <script src="js/galleryApp.js"></script>
+    <script src="js/gestureLogic.js"></script>
+    <script src="js/handTracker.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
